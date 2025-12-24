@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Atbash Cipher Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Cipher Background -->
+<canvas id="cipherCanvas"></canvas>
+
+<div class="container">
+    <h1>🔐 Atbash Cipher</h1>
+    <p class="subtitle">Real-time Encryption & Decryption Visualization</p>
+
+    <div class="layout">
+
+        <!-- LEFT SIDE -->
+        <div class="left">
+            <textarea 
+                id="inputText"
+    placeholder="Plaintext Stream..."
+    oninput="atbash()"
+    spellcheck="false"
+    autocomplete="off"
+    autocorrect="off"
+    autocapitalize="off"
+            ></textarea>
+
+            <h3>Cipher Output</h3>
+            <textarea id="outputText" readonly></textarea>
+
+            <h3>Atbash Substitution Table</h3>
+            <div class="mapping">
+                <p>A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>
+                <p>Z Y X W V U T S R Q P O N M L K J I H G F E D C B A</p>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="right">
+            <h3>Transformation Trace</h3>
+            <div id="steps" class="steps"></div>
+        </div>
+
+    </div>
+</div>
+<!-- Animated Crypto Bot -->
+<div class="bot">
+    <div class="antenna"></div>
+    <div class="head">
+        <div class="eye left"></div>
+        <div class="eye right"></div>
+        <div class="mouth"></div>
+    </div>
+    <div class="body"></div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

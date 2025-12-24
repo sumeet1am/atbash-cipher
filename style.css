@@ -1,0 +1,271 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: radial-gradient(circle at top, #020617, #020617 60%);
+    color: #e5e7eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* MAIN CONTAINER */
+.container {
+    background: linear-gradient(
+        145deg,
+        rgba(15, 23, 42, 0.9),
+        rgba(2, 6, 23, 0.95)
+    );
+    backdrop-filter: blur(14px);
+    padding: 28px;
+    width: 900px;
+    border-radius: 18px;
+    box-shadow:
+        0 0 45px rgba(59, 130, 246, 0.25),
+        inset 0 0 20px rgba(255,255,255,0.03);
+    animation: fadeIn 0.8s ease;
+}
+
+/* HEADINGS */
+h1 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 6px;
+    background: linear-gradient(90deg, #60a5fa, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 25px;
+}
+
+/* GRID LAYOUT */
+.layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 22px;
+}
+
+/* PANELS */
+.left,
+.right {
+    display: flex;
+    flex-direction: column;
+}
+
+/* TEXTAREAS */
+textarea {
+    width: 100%;
+    height: 90px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #334155;
+    resize: none;
+    font-size: 15px;
+    background: rgba(2, 6, 23, 0.95);
+    color: #e5e7eb;
+    outline: none;
+    transition: all 0.25s ease;
+    margin-bottom: 16px;
+}
+
+textarea:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.3);
+    transform: scale(1.01);
+}
+
+/* SECTION HEADERS */
+h3 {
+    font-size: 16px;
+    margin: 12px 0 8px;
+    color: #c7d2fe;
+}
+
+/* MAPPING */
+.mapping {
+    background: linear-gradient(
+        145deg,
+        rgba(2, 6, 23, 0.95),
+        rgba(15, 23, 42, 0.95)
+    );
+    border: 1px solid #334155;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* RIGHT PANEL */
+.right {
+    background: linear-gradient(
+        145deg,
+        rgba(15, 23, 42, 0.7),
+        rgba(2, 6, 23, 0.95)
+    );
+    padding: 18px;
+    border-radius: 16px;
+    border: 1px solid #334155;
+    box-shadow: inset 0 0 15px rgba(255,255,255,0.03);
+}
+
+/* STEPS */
+.steps {
+    background: rgba(2, 6, 23, 0.95);
+    border: 1px solid #334155;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    min-height: 300px;
+    max-height: 300px;
+    overflow-y: auto;
+    line-height: 1.7;
+    animation: slideUp 0.35s ease;
+}
+
+/* SCROLLBAR */
+.steps::-webkit-scrollbar {
+    width: 6px;
+}
+.steps::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 6px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== CRYPTO BOT ===== */
+.bot {
+    position: fixed;
+    bottom: 30px;
+    right: 40px;
+    width: 90px;
+    animation: float 3s ease-in-out infinite;
+    z-index: 10;
+}
+
+/* Antenna */
+.antenna {
+    width: 4px;
+    height: 18px;
+    background: #60a5fa;
+    margin: 0 auto;
+    border-radius: 4px;
+}
+
+/* Head */
+.head {
+    width: 80px;
+    height: 70px;
+    background: linear-gradient(145deg, #0f172a, #020617);
+    border-radius: 14px;
+    margin: auto;
+    position: relative;
+    border: 2px solid #334155;
+    box-shadow: 0 0 15px rgba(96,165,250,0.3);
+}
+
+/* Eyes */
+.eye {
+    width: 10px;
+    height: 10px;
+    background: #38bdf8;
+    border-radius: 50%;
+    position: absolute;
+    top: 22px;
+    animation: blink 4s infinite;
+}
+
+.eye.left {
+    left: 18px;
+}
+
+.eye.right {
+    right: 18px;
+}
+
+/* Mouth */
+.mouth {
+    width: 20px;
+    height: 4px;
+    background: #94a3b8;
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 4px;
+}
+
+/* Body */
+.body {
+    width: 60px;
+    height: 45px;
+    background: linear-gradient(145deg, #020617, #0f172a);
+    margin: 6px auto 0;
+    border-radius: 10px;
+    border: 2px solid #334155;
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes blink {
+    0%, 95%, 100% {
+        transform: scaleY(1);
+    }
+    97% {
+        transform: scaleY(0.1);
+    }
+}
+
+/* Thinking glow when typing */
+.bot.thinking .eye {
+    box-shadow: 0 0 10px #38bdf8;
+}
+/* ===== CIPHER BACKGROUND ===== */
+#cipherCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    opacity: 0.25;
+}
+
